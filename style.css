@@ -1,0 +1,80 @@
+body {
+  background: linear-gradient(180deg, #f4f7fb 0%, #eef3f8 100%);
+  color: #223047;
+  min-height: 100vh;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #a7c7f7, #073733);
+  color: #194633;
+}
+
+.tracking {
+  letter-spacing: 0.08em;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(35, 80, 58, 0.08);
+}
+
+.button-container .btn {
+  width: 150px;
+}
+
+.carousel-image {
+  height: 360px;
+  object-fit: cover;
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.small-photo {
+  width: 140px;
+  height: 120px;
+  object-fit: cover;
+}
+
+.stat-card {
+  border: 1px solid #297e45;
+}
+
+.bmi-box {
+  background: #7db3d3;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #ffffff;
+  color: #00944a;
+}
+
+@media (max-width: 767.98px) {
+  .button-container .btn {
+    width: 100%;
+  }
+
+  .carousel-image {
+    height: 250px;
+  }
+
+  .small-photo {
+    width: 100%;
+    height: 180px;
+  }
+}
+
+
+.section-mini-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.email-reminder .form-control::placeholder {
+  color: #6c757d;
+}

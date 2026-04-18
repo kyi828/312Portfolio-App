@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fitness Tracker Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="enabler.js" defer></script>
+</head>
+<body>
+  <header class="hero-section py-5 mb-4">
+    <div class="container">
+      <p class="small tracking mb-2">PORTFOLIO APP</p>
+      <h1 class="display-5 fw-bold mb-3">Fitness Tracker</h1>
+      <p class="lead mb-3">Track workouts, meals, sleep, and weekly fitness goals.</p>
+      <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#planModal">Weekly progress tips</button>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <div class="row g-4">
+      <div class="col-12 col-lg-3">
+        <section class="panel p-4 h-100">
+          <button class="btn btn-primary w-100 mb-4" data-bs-toggle="modal" data-bs-target="#planModal">Reflections</button>
+          <h2 class="h3 mb-4">This week plan</h2>
+
+          <div class="d-grid gap-3 button-container">
+            <button class="btn btn-primary text-start"
+              data-bs-container="body"
+              data-bs-toggle="popover"
+              data-bs-placement="right"
+              title="Workout"
+              data-bs-content="Try 30 to 45 minutes of movement and one short strength workout.">
+              <i class="bi bi-lightning-charge me-2"></i>Workout
+            </button>
+
+            <button class="btn btn-primary text-start"
+              data-bs-container="body"
+              data-bs-toggle="popover"
+              data-bs-placement="right"
+              title="Hydration"
+              data-bs-content="Try to drink water during class, after meals, and after workouts.">
+              <i class="bi bi-cup-straw me-2"></i>Hydration
+            </button>
+
+            <button class="btn btn-primary text-start"
+              data-bs-container="body"
+              data-bs-toggle="popover"
+              data-bs-placement="right"
+              title="Sleep"
+              data-bs-content="A regular sleep schedule can help recovery and daily energy.">
+              <i class="bi bi-moon-stars me-2"></i>Sleep
+            </button>
+
+            <button class="btn btn-primary text-start"
+              data-bs-container="body"
+              data-bs-toggle="popover"
+              data-bs-placement="right"
+              title="Nutrition"
+              data-bs-content="Balanced meals with protein, vegetables, and fruit can support better habits.">
+              <i class="bi bi-apple me-2"></i>Nutrition
+            </button>
+
+            <button class="btn btn-primary text-start"
+              data-bs-container="body"
+              data-bs-toggle="popover"
+              data-bs-placement="right"
+              title="Weekly Goal"
+              data-bs-content="Finish at least three active days and stay consistent through the week.">
+              <i class="bi bi-flag me-2"></i>Weekly Goal
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <section class="panel p-4 mb-4">
+          <div id="fitnessCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2600">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#fitnessCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#fitnessCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#fitnessCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+              <button type="button" data-bs-target="#fitnessCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            </div>
+
+            <div class="carousel-inner rounded">
+              <div class="carousel-item active">
+                <img src="assets/strength-day.png" class="d-block w-100 carousel-image" alt="People walking on treadmills">
+                <div class="carousel-caption">
+                  <h3>Gym Cardio</h3>
+                  <p>A short treadmill session is an easy start.</p>
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <img src="assets/quick-workout.png" class="d-block w-100 carousel-image" alt="Man working out on leg machine">
+                <div class="carousel-caption">
+                  <h3>Leg Day</h3>
+                  <p>One focused workout can improve weekly progress.</p>
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <img src="assets/meal-check.png" class="d-block w-100 carousel-image" alt="Meal planning photo with vegetables and food items">
+                <div class="carousel-caption">
+                  <h3>Meal Planning</h3>
+                  <p>Planning meals can make healthy choices easier.</p>
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <img src="assets/cardio-walk.png" class="d-block w-100 carousel-image" alt="Person stretching at home">
+                <div class="carousel-caption">
+                  <h3>Recovery Stretch</h3>
+                  <p>Light stretching is good on recovery days too.</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#fitnessCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#fitnessCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h2 class="h4 mb-0">Daily stats</h2>
+            <span class="text-secondary small" data-bs-toggle="tooltip" data-bs-placement="left" title="Cards show the daily fitness stats.">
+              <i class="bi bi-info-circle"></i> new feature: cards
+            </span>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+              <div class="card stat-card h-100">
+                <div class="card-body text-center">
+                  <i class="bi bi-shoe-print h4 d-block mb-2"></i>
+                  <h3 class="h6">Steps</h3>
+                  <p class="mb-0">8,240</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card stat-card h-100">
+                <div class="card-body text-center">
+                  <i class="bi bi-droplet h4 d-block mb-2"></i>
+                  <h3 class="h6">Water</h3>
+                  <p class="mb-0">2.1 L</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card stat-card h-100">
+                <div class="card-body text-center">
+                  <i class="bi bi-alarm h4 d-block mb-2"></i>
+                  <h3 class="h6">Sleep</h3>
+                  <p class="mb-0">7.5 hrs</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card stat-card h-100">
+                <div class="card-body text-center">
+                  <i class="bi bi-heart-pulse h4 d-block mb-2"></i>
+                  <h3 class="h6">Burned</h3>
+                  <p class="mb-0">540 cal</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row align-items-center g-3">
+            <div class="col-12 col-md-auto text-center">
+              <span data-bs-toggle="tooltip" data-bs-placement="top" title="Healthy meals and snacks can support better energy during the week.">
+                <img src="assets/healthy-food.png" class="small-photo rounded" alt="Healthy food collage">
+              </span>
+            </div>
+            <div class="col-12 col-md">
+              <div class="bmi-box p-3 rounded border">
+                <label class="form-label fw-semibold mb-2">BMI calculator</label>
+                <div class="row g-2 mb-2">
+                  <div class="col-sm-6">
+                    <input type="number" class="form-control" id="heightInput" placeholder="Height (cm)">
+                  </div>
+                  <div class="col-sm-6">
+                    <input type="number" class="form-control" id="weightInput" placeholder="Weight (kg)">
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <button type="button" class="btn btn-info btn-sm text-white" id="bmiButton">Calculate BMI</button>
+                  <span class="small text-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="Enter height in centimeters and weight in kilograms.">
+                    <i class="bi bi-question-circle"></i>
+                  </span>
+                </div>
+                <p class="mb-0 mt-2" id="bmiResult">Enter your height and weight to see BMI result.</p>
+
+            <div class="email-reminder mt-4">
+              <h4 class="section-mini-title">Email reminder</h4>
+              <form>
+                <div class="mb-2 input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    placeholder="student@email.com"
+                  />
+                  <span
+                    class="input-group-text text-muted"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Enter your Email for reminders"
+                  >
+                    <i class="bi bi-question-circle"></i>
+                  </span>
+                </div>
+                <button type="button" class="btn btn-info btn-sm text-white">
+                  Save Reminder
+                </button>
+              </form>
+            </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-3">
+        <section class="panel p-4 h-100">
+          <h2 class="h3 mb-4">Monday - Sunday work plan</h2>
+          <div class="accordion" id="fitnessAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  Monday
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#fitnessAccordion">
+                <div class="accordion-body">30 minutes of treadmill walking and 10 minutes of stretching.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  Tuesday
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#fitnessAccordion">
+                <div class="accordion-body">Upper body workout with light weights and a short core session.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  Wednesday
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#fitnessAccordion">
+                <div class="accordion-body">Recovery day with extra water, more sleep, and easy walking.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingFour">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                  Thursday
+                </button>
+              </h2>
+              <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#fitnessAccordion">
+                <div class="accordion-body">Leg workout and 15 minutes of cycling or brisk walking.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingFive">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                  Friday
+                </button>
+              </h2>
+              <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#fitnessAccordion">
+                <div class="accordion-body">Meal prep check, shorter workout, and try to finish strong for the week.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingSix">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                  Saturday
+                </button>
+              </h2>
+              <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#fitnessAccordion">
+                <div class="accordion-body">Longer active day with walking, stretching, or playing a sport.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingSeven">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                  Sunday
+                </button>
+              </h2>
+              <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven" data-bs-parent="#fitnessAccordion">
+                <div class="accordion-body">Rest, reset goals, and get ready for the next week.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="planModal" tabindex="-1" aria-labelledby="planModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="planModalLabel">Weekly progress tips</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Stay active, drink more water, and get better sleep this week.</p>
+          <p>Feature used is cards. Cards help organize daily plan and hit goals.</p>
+          <p>Also a BMI calculator so can type values and get a result.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
